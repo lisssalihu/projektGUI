@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our complete collection of games - Action, Sports, Racing, Horror, Battle Royale and more">
+    <title>All Games | Gaming Zone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 100px;
+            background: 
+                radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+                var(--bg-dark);
+        }
+        
+        .page-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .page-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .breadcrumb a {
+            color: var(--text-muted);
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            color: var(--primary);
+        }
+        
+        .all-games-section {
+            padding: 80px 0 120px;
+        }
+        
+        .games-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+        
+        .games-search {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .games-search input {
+            flex: 1;
+            padding: 12px 20px;
+            background: var(--bg-darker);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+        }
+        
+        .games-search input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .games-search button {
+            padding: 12px 20px;
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+        }
+        
+        .games-sort select {
+            padding: 12px 20px;
+            background: var(--bg-darker);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        
+        .games-count {
+            color: var(--text-secondary);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 60px;
+        }
+        
+        .pagination button {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-weight: 600;
+            transition: var(--transition-fast);
+        }
+        
+        .pagination button:hover,
+        .pagination button.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--text-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .games-toolbar {
+                flex-direction: column;
+            }
+            
+            .games-search {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-gamepad"></i>
+                <span>GAMING<span class="accent">ZONE</span></span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="games.html" class="nav-link active">Games</a></li>
+                <li><a href="index.html#categories" class="nav-link">Categories</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                
+                <button class="login-btn" id="loginBtn">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>All Games</span>
+            </div>
+            <h1 class="gradient-text">Game Library</h1>
+            <p>Explore our vast collection of games across all genres. Find your next adventure today.</p>
+        </div>
+    </section>
+
+    <!-- All Games Section -->
+    <section class="all-games-section">
+        <div class="container">
+            <!-- Toolbar -->
+            <div class="games-toolbar">
+                <div class="games-search">
+                    <input type="text" id="gameSearch" placeholder="Search games...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="games-filter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="action">Action</button>
+                    <button class="filter-btn" data-filter="sports">Sports</button>
+                    <button class="filter-btn" data-filter="racing">Racing</button>
+                    <button class="filter-btn" data-filter="horror">Horror</button>
+                    <button class="filter-btn" data-filter="battle-royale">Battle Royale</button>
+                </div>
+                
+                <div class="games-sort">
+                    <select id="sortGames">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+                
+                <div class="games-count">
+                    Showing <span id="gameCount">12</span> games
+                </div>
+            </div>
+
+            <!-- Games Grid -->
+            <div class="games-grid" id="gamesGrid">
+                <!-- Games will be inserted by JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button><i class="fas fa-chevron-left"></i></button>
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>4</button>
+                <button><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Gaming Zone. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script>
+        // Game data
+        const allGames = [
+            { id: 1, title: "Cyber Warriors 2024", description: "The ultimate battle royale experience.", price: 59.99, originalPrice: 79.99, rating: 4.8, category: "battle-royale", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=300&fit=crop", badge: "sale" },
+            { id: 2, title: "Speed Demons Racing", description: "Race through stunning environments.", price: 49.99, originalPrice: null, rating: 4.6, category: "racing", image: "https://images.unsplash.com/photo-1511882150382-421056c89033?w=400&h=300&fit=crop", badge: "new" },
+            { id: 3, title: "Dark Souls Reborn", description: "Face your fears in this horror adventure.", price: 44.99, originalPrice: 59.99, rating: 4.9, category: "horror", image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&h=300&fit=crop", badge: "sale" },
+            { id: 4, title: "FIFA Ultimate 2024", description: "The beautiful game reaches new heights.", price: 69.99, originalPrice: null, rating: 4.5, category: "sports", image: "https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?w=400&h=300&fit=crop", badge: null },
+            { id: 5, title: "Assassin's Legacy", description: "Stealth, action, and adventure.", price: 54.99, originalPrice: null, rating: 4.7, category: "action", image: "https://images.unsplash.com/photo-1552820728-8b83bb6b2b0a?w=400&h=300&fit=crop", badge: "new" },
+            { id: 6, title: "Nightmare Mansion", description: "Survive the night in a haunted mansion.", price: 34.99, originalPrice: 44.99, rating: 4.4, category: "horror", image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&h=300&fit=crop", badge: "sale" },
+            { id: 7, title: "Warzone Legends", description: "Drop in, gear up, and fight.", price: 0, originalPrice: null, rating: 4.6, category: "battle-royale", image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?w=400&h=300&fit=crop", badge: "free" },
+            { id: 8, title: "NBA Champions 2024", description: "Experience professional basketball.", price: 59.99, originalPrice: null, rating: 4.3, category: "sports", image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&h=300&fit=crop", badge: null },
+            { id: 9, title: "Street Fighter Ultimate", description: "The legendary fighting franchise.", price: 39.99, originalPrice: null, rating: 4.8, category: "action", image: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=400&h=300&fit=crop", badge: "new" },
+            { id: 10, title: "Gran Turismo 8", description: "The real driving simulator.", price: 69.99, originalPrice: null, rating: 4.9, category: "racing", image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400&h=300&fit=crop", badge: null },
+            { id: 11, title: "Zombie Apocalypse", description: "Survive waves of undead.", price: 29.99, originalPrice: 39.99, rating: 4.5, category: "horror", image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&h=300&fit=crop", badge: "sale" },
+            { id: 12, title: "Call of Heroes", description: "Answer the call in this epic shooter.", price: 59.99, originalPrice: null, rating: 4.7, category: "action", image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=400&h=300&fit=crop", badge: null }
+        ];
+
+        // Render games
+        function renderGames(games) {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+            
+            games.forEach(function(game) {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                
+                let badgeHTML = game.badge ? '<span class="game-badge ' + (game.badge === 'new' ? 'new' : 'sale') + '">' + (game.badge === 'free' ? 'FREE' : game.badge.toUpperCase()) + '</span>' : '';
+                let priceHTML = game.price === 0 ? '<span class="current">Free</span>' : '<span class="current">$' + game.price.toFixed(2) + '</span>' + (game.originalPrice ? '<span class="original">$' + game.originalPrice.toFixed(2) + '</span>' : '');
+                
+                card.innerHTML = '\
+                    <div class="game-card-image">\
+                        <img src="' + game.image + '" alt="' + game.title + '">\
+                        ' + badgeHTML + '\
+                        <div class="game-card-overlay">\
+                            <div class="game-card-actions">\
+                                <button class="action-btn" onclick="showToast(\'' + game.title + ' added to cart!\')"><i class="fas fa-shopping-cart"></i></button>\
+                                <button class="action-btn wishlist-action"><i class="far fa-heart"></i></button>\
+                            </div>\
+                        </div>\
+                    </div>\
+                    <div class="game-card-content">\
+                        <h3>' + game.title + '</h3>\
+                        <p>' + game.description + '</p>\
+                        <div class="game-card-footer">\
+                            <div class="game-price">' + priceHTML + '</div>\
+                            <div class="game-rating"><i class="fas fa-star"></i><span>' + game.rating + '</span></div>\
+                        </div>\
+                    </div>\
+                ';
+                grid.appendChild(card);
+            });
+            
+            document.getElementById('gameCount').textContent = games.length;
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+                
+                const category = this.dataset.filter;
+                const filtered = category === 'all' ? allGames : allGames.filter(function(g) { return g.category === category; });
+                renderGames(filtered);
+            });
+        });
+
+        // Search functionality
+        document.getElementById('gameSearch').addEventListener('keyup', function(e) {
+            const query = this.value.toLowerCase();
+            const filtered = allGames.filter(function(g) {
+                return g.title.toLowerCase().includes(query) || g.description.toLowerCase().includes(query);
+            });
+            renderGames(filtered);
+        });
+
+        // Sort functionality
+        document.getElementById('sortGames').addEventListener('change', function() {
+            let sorted = [...allGames];
+            switch(this.value) {
+                case 'price-low': sorted.sort(function(a, b) { return a.price - b.price; }); break;
+                case 'price-high': sorted.sort(function(a, b) { return b.price - a.price; }); break;
+                case 'rating': sorted.sort(function(a, b) { return b.rating - a.rating; }); break;
+            }
+            renderGames(sorted);
+        });
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.querySelector('.toast-message').textContent = message;
+            toast.classList.add('active');
+            setTimeout(function() { toast.classList.remove('active'); }, 3000);
+        }
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Initial render
+        renderGames(allGames);
+    </script>
+</body>
+</html>
